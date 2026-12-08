@@ -1,4 +1,5 @@
 @import "@trade-automata/design/tokens.css";
+@import "@trade-automata/design/surfaces.css";
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -12,70 +13,13 @@
 
 @layer base {
   :root {
-    /* Surfaces */
-    --background: 220 18% 96%;
-    --foreground: 222 22% 17%;
-    --card: 0 0% 100%;
-    --card-foreground: 222 22% 17%;
-    --raised: 0 0% 100%;
-    --sunken: 220 17% 94%;
-    --popover: 0 0% 100%;
-    --popover-foreground: 222 22% 17%;
-
-    /* Accents */
-    --primary: 232 50% 54%;
-    --primary-foreground: 0 0% 100%;
-    --secondary: 220 15% 92%;
-    --secondary-foreground: 222 22% 20%;
-    --muted: 220 15% 93%;
-    --muted-foreground: 220 9% 44%;
-    --accent: 220 16% 92%;
-    --accent-foreground: 222 22% 17%;
-    --destructive: 356 58% 50%;
-    --destructive-foreground: 0 0% 100%;
-
-    /* Lines */
-    --border: 220 14% 88%;
-    --input: 220 13% 84%;
-    --ring: 232 50% 54%;
-    --radius: 0.875rem;
-
-    /* Semantic */
-    --positive: 156 48% 34%;
-    --negative: 356 58% 50%;
-    --neutral: 220 9% 44%;
-    --warning: 34 78% 42%;
-    --info: 205 62% 42%;
-    --brand: 232 50% 54%;
-    --brand-2: 196 58% 44%;
-    --grid: 220 14% 88%;
-
-    --chart-1: 232 50% 54%;
-    --chart-2: 156 48% 38%;
-    --chart-3: 196 58% 44%;
-    --chart-4: 34 78% 48%;
-    --chart-5: 330 50% 55%;
-
-    --sidebar-background: 220 18% 97%;
-    --sidebar-foreground: 222 22% 25%;
-    --sidebar-primary: 232 50% 54%;
-    --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 220 16% 92%;
-    --sidebar-accent-foreground: 222 22% 17%;
-    --sidebar-border: 220 14% 88%;
-    --sidebar-ring: 232 50% 54%;
-
-    /* Heatmap intensity (light) */
-    --gain-1: 152 38% 89%;
-    --gain-2: 153 38% 78%;
-    --gain-3: 154 40% 62%;
-    --gain-4: 155 44% 46%;
-    --gain-5: 156 50% 35%;
-    --loss-1: 356 60% 93%;
-    --loss-2: 356 56% 84%;
-    --loss-3: 356 52% 71%;
-    --loss-4: 356 52% 59%;
-    --loss-5: 356 56% 48%;
+    /* Drawdown aliases onto shared @trade-automata/design tokens */
+    --raised: var(--card);
+    --sunken: var(--sunk);
+    --brand: var(--primary);
+    --brand-2: var(--chart-3);
+    --info: var(--primary);
+    --grid: var(--chart-grid);
 
     /* Depth */
     --shadow-color: 222 28% 38%;
@@ -87,65 +31,12 @@
   }
 
   .dark {
-    --background: 224 17% 9%;
-    --foreground: 220 16% 86%;
-    --card: 224 15% 12%;
-    --card-foreground: 220 16% 86%;
-    --raised: 224 14% 15%;
-    --sunken: 224 16% 10%;
-    --popover: 224 14% 14.5%;
-    --popover-foreground: 220 16% 88%;
-
-    --primary: 230 60% 72%;
-    --primary-foreground: 230 30% 12%;
-    --secondary: 224 13% 17%;
-    --secondary-foreground: 220 16% 86%;
-    --muted: 224 13% 16%;
-    --muted-foreground: 222 10% 60%;
-    --accent: 224 13% 18%;
-    --accent-foreground: 220 16% 90%;
-    --destructive: 357 55% 58%;
-    --destructive-foreground: 220 16% 96%;
-
-    --border: 224 12% 19%;
-    --input: 224 12% 23%;
-    --ring: 230 60% 72%;
-
-    --positive: 152 40% 56%;
-    --negative: 357 60% 67%;
-    --neutral: 222 10% 60%;
-    --warning: 38 66% 62%;
-    --info: 202 56% 64%;
-    --brand: 230 60% 72%;
-    --brand-2: 193 50% 60%;
-    --grid: 224 12% 19%;
-
-    --chart-1: 230 60% 72%;
-    --chart-2: 152 40% 56%;
-    --chart-3: 193 50% 60%;
-    --chart-4: 38 66% 62%;
-    --chart-5: 330 45% 66%;
-
-    --sidebar-background: 224 15% 12%;
-    --sidebar-foreground: 220 16% 86%;
-    --sidebar-primary: 230 60% 72%;
-    --sidebar-primary-foreground: 230 30% 12%;
-    --sidebar-accent: 224 13% 18%;
-    --sidebar-accent-foreground: 220 16% 90%;
-    --sidebar-border: 224 12% 19%;
-    --sidebar-ring: 230 60% 72%;
-
-    /* Heatmap intensity (dark) */
-    --gain-1: 154 22% 17%;
-    --gain-2: 154 26% 24%;
-    --gain-3: 153 30% 33%;
-    --gain-4: 152 34% 44%;
-    --gain-5: 152 40% 55%;
-    --loss-1: 356 22% 19%;
-    --loss-2: 356 28% 27%;
-    --loss-3: 357 34% 38%;
-    --loss-4: 357 44% 51%;
-    --loss-5: 357 56% 64%;
+    --raised: var(--card);
+    --sunken: var(--sunk);
+    --brand: var(--primary);
+    --brand-2: var(--chart-3);
+    --info: var(--primary);
+    --grid: var(--chart-grid);
 
     /* Depth: darker, softer shadows + a faint top highlight on surfaces */
     --shadow-color: 228 45% 3%;
@@ -198,22 +89,22 @@
       hsl(var(--background));
   }
 
-  /* Default card: one step above the page */
+  /* Default card: squared keycap silhouette matching trauma */
   .surface {
-    @apply rounded-2xl border border-border bg-card text-card-foreground;
-    box-shadow: var(--highlight), var(--elev-2);
+    @apply rounded-[10px] border border-[var(--kc-rim)] bg-[var(--kc-surface-bg)] text-card-foreground;
+    box-shadow: var(--kc-specular-top), var(--kc-shadow-soft);
   }
 
-  /* Floating layer: menus, dialogs, sheets, sticky chrome */
+  /* Floating layer: translucent frosted glass for menus, dialogs, sheets, sticky chrome */
   .surface-raised {
-    @apply rounded-2xl border border-border bg-raised text-card-foreground;
-    box-shadow: var(--highlight), var(--elev-3);
+    @apply rounded-xl border border-[var(--kc-rim-strong)] bg-[var(--kc-dialog-bg)] text-card-foreground backdrop-blur-[20px] backdrop-saturate-[1.6];
+    box-shadow: var(--kc-menu-shadow);
   }
 
   /* Recessed well: stat chips, inputs, inner panels */
   .well {
-    @apply rounded-xl bg-sunken;
-    box-shadow: var(--inset);
+    @apply rounded-[8px] bg-[var(--kc-track-bg)];
+    box-shadow: var(--kc-track-inset);
   }
 
   /* Hover lift for clickable cards (transform + shadow only: GPU friendly) */
@@ -248,10 +139,10 @@
     mask-image: radial-gradient(ellipse at top, black 15%, transparent 65%);
   }
 
-  /* One tooltip style for every chart */
+  /* One frosted glass HUD tooltip style for every chart */
   .chart-tooltip {
-    @apply rounded-xl border border-border bg-popover p-3 text-xs text-popover-foreground;
-    box-shadow: var(--highlight), var(--elev-3);
+    @apply rounded-xl border border-[var(--kc-rim-strong)] bg-[var(--kc-hud-glass-bg)] p-3 text-xs text-popover-foreground backdrop-blur-[20px] backdrop-saturate-[1.7];
+    box-shadow: var(--kc-hud-glass-shadow);
   }
 
   /* Pressable: immediate tactile feedback on tap/click */

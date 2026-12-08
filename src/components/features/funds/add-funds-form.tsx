@@ -13,6 +13,7 @@ import {
   DialogTrigger,
 } from "@/components/ui/dialog"
 import { Input } from "@/components/ui/input"
+import { DatePicker } from "@/components/ui/date-picker"
 import { Label } from "@/components/ui/label"
 import { Textarea } from "@/components/ui/textarea"
 import {
@@ -112,12 +113,11 @@ export function AddFundsForm({ onFundsAdded, trigger }: AddFundsFormProps) {
             <Label htmlFor="date" className="text-right text-sm font-medium text-muted-foreground">
               Date
             </Label>
-            <Input
+            <DatePicker
               id="date"
               name="date"
-              type="date"
               value={formData.date}
-              onChange={handleChange}
+              onValueChange={(date) => setFormData((prev) => ({ ...prev, date }))}
               required
               className="col-span-3 h-11"
             />
@@ -131,7 +131,7 @@ export function AddFundsForm({ onFundsAdded, trigger }: AddFundsFormProps) {
                 <SelectTrigger className="h-11">
                   <SelectValue placeholder="Select type" />
                 </SelectTrigger>
-                <SelectContent className="rounded-xl border-border bg-card shadow-elev-3">
+                <SelectContent>
                   <SelectItem value="DEPOSIT" className="rounded-lg font-medium">Add Funds (Deposit)</SelectItem>
                   <SelectItem value="WITHDRAWAL" className="rounded-lg font-medium">Withdraw Funds</SelectItem>
                 </SelectContent>

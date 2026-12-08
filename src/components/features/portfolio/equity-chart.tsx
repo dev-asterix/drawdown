@@ -408,8 +408,8 @@ function Toggle({ active, onClick, label, icon }: { active: boolean; onClick: ()
       aria-pressed={active}
       onClick={onClick}
       className={cn(
-        'inline-flex h-[30px] items-center gap-1.5 rounded-xl border px-2.5 text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
-        active ? 'border-negative/40 bg-negative/10 text-negative' : 'border-border bg-card text-muted-foreground hover:text-foreground',
+        'kc-pill-btn h-[30px] px-2.5 text-xs font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
+        active && '!border-negative/50 !bg-negative/15 !text-negative',
       )}
     >
       {icon}

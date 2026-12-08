@@ -50,7 +50,7 @@ export function RangeBar({ range, onChange, trail, onBack }: RangeBarProps) {
               {quickValue ? 'Custom' : describeRange(range)}
             </Button>
           </PopoverTrigger>
-          <PopoverContent className="w-auto p-0" align={isMobile ? 'center' : 'end'}>
+          <PopoverContent className="kc-slab w-auto p-0" align={isMobile ? 'center' : 'end'}>
             <div className="flex flex-col md:flex-row">
               <div className="grid grid-cols-3 gap-1 border-b p-2 md:flex md:flex-col md:gap-1 md:border-b-0 md:border-r md:p-3">
                 {RANGE_PRESETS.filter((p) => !p.short || p.id === 'all').map((p) => (

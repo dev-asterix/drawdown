@@ -13,13 +13,13 @@ import {
 import { type KPIDirection, type DeltaTone, resolveDeltaTone } from '@/lib/utils/kpi';
 
 const kpiCardVariants = cva(
-  'relative rounded-xl border p-4 transition-all duration-200 motion-reduce:duration-0 motion-reduce:transition-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2',
+  'kc-kpi relative p-4 transition-all duration-200 motion-reduce:duration-0 motion-reduce:transition-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2',
   {
     variants: {
       tone: {
-        positive: 'border-positive/20 bg-positive/5',
-        negative: 'border-negative/20 bg-negative/5',
-        neutral: 'border-border bg-card',
+        positive: '!border-positive/25 !bg-positive/5',
+        negative: '!border-negative/25 !bg-negative/5',
+        neutral: '',
       },
     },
     defaultVariants: { tone: 'neutral' },

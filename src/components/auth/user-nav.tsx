@@ -34,7 +34,7 @@ export function UserNav({ stats }: UserNavProps) {
     return (
         <DropdownMenu>
             <DropdownMenuTrigger asChild>
-                <button className="pressable flex items-center rounded-xl border border-border bg-card p-1 shadow-elev-1 hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring/60" aria-label="Account menu">
+                <button className="kc-pill-btn p-1 focus-visible:ring-2 focus-visible:ring-ring/60" aria-label="Account menu">
                     <Avatar className="h-7 w-7 md:h-8 md:w-8">
                         <AvatarImage src={session.user.image || ""} alt={session.user.name || ""} />
                         <AvatarFallback className="text-xs md:text-sm font-semibold bg-gradient-to-br from-brand to-brand-2 text-primary-foreground">

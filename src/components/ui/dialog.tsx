@@ -26,7 +26,7 @@ const DialogOverlay = React.forwardRef<
   <DialogPrimitive.Overlay
     ref={ref}
     className={cn(
-      "fixed inset-0 z-50 bg-background/75 data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0",
+      "kc-dialog-backdrop fixed inset-0 z-50 data-[state=closed]:animate-out data-[state=closed]:fade-out-0",
       className
     )}
     {...props}
@@ -34,10 +34,30 @@ const DialogOverlay = React.forwardRef<
 ))
 DialogOverlay.displayName = DialogPrimitive.Overlay.displayName
 
+function handleSlabPointerMove(e: React.PointerEvent<HTMLDivElement>) {
+  if (typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const el = e.currentTarget;
+  const rect = el.getBoundingClientRect();
+  const x = e.clientX - rect.left;
+  const y = e.clientY - rect.top;
+  const nx = Math.max(-1, Math.min(1, (x / (rect.width || 1) - 0.5) * 2));
+  const ny = Math.max(-1, Math.min(1, (y / (rect.height || 1) - 0.5) * 2));
+  el.style.setProperty("--slab-x", `${x.toFixed(1)}px`);
+  el.style.setProperty("--slab-y", `${y.toFixed(1)}px`);
+  el.style.setProperty("--slab-angle", `${(136 + nx * 18 - ny * 8).toFixed(1)}deg`);
+}
+
+function handleSlabPointerLeave(e: React.PointerEvent<HTMLDivElement>) {
+  const el = e.currentTarget;
+  el.style.setProperty("--slab-x", "50%");
+  el.style.setProperty("--slab-y", "0%");
+  el.style.setProperty("--slab-angle", "136deg");
+}
+
 const DialogContent = React.forwardRef<
   React.ElementRef<typeof DialogPrimitive.Content>,
   React.ComponentPropsWithoutRef<typeof DialogPrimitive.Content>
->(({ className, children, onOpenAutoFocus, onCloseAutoFocus, onKeyDown, ...props }, ref) => {
+>(({ className, children, onOpenAutoFocus, onCloseAutoFocus, onKeyDown, onPointerMove, onPointerLeave, ...props }, ref) => {
   const contentRef = React.useRef<HTMLDivElement | null>(null);
 
   const handleOpenAutoFocus = React.useCallback(
@@ -92,12 +112,20 @@ const DialogContent = React.forwardRef<
         }}
         tabIndex={-1}
         className={cn(
-          "fixed left-[50%] top-[50%] z-50 grid w-full max-w-lg translate-x-[-50%] translate-y-[-50%] gap-4 border border-border bg-raised p-6 shadow-elev-3 duration-200 rounded-2xl data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95 data-[state=closed]:slide-out-to-left-1/2 data-[state=closed]:slide-out-to-top-[48%] data-[state=open]:slide-in-from-left-1/2 data-[state=open]:slide-in-from-top-[48%] ",
+          "kc-dialog-panel fixed left-[50%] top-[50%] [translate:-50%_-50%] z-50 grid w-full max-w-lg gap-4 p-6 overflow-hidden data-[state=closed]:animate-out data-[state=closed]:fade-out-0",
           className
         )}
         onOpenAutoFocus={handleOpenAutoFocus}
         onCloseAutoFocus={handleCloseAutoFocus}
         onKeyDown={handleKeyDown}
+        onPointerMove={(e) => {
+          handleSlabPointerMove(e);
+          onPointerMove?.(e);
+        }}
+        onPointerLeave={(e) => {
+          handleSlabPointerLeave(e);
+          onPointerLeave?.(e);
+        }}
         {...props}
       >
         {children}

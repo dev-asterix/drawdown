@@ -14,6 +14,7 @@ import {
   DialogTrigger,
 } from "@/components/ui/dialog"
 import { Input } from "@/components/ui/input"
+import { DatePicker } from "@/components/ui/date-picker"
 import { Label } from "@/components/ui/label"
 import { Textarea } from "@/components/ui/textarea"
 
@@ -104,12 +105,11 @@ export function AddTransactionForm({ onAdd, trigger, defaultDate, open, onOpenCh
             <Label htmlFor="date" className="text-right text-sm font-medium text-muted-foreground">
               Date
             </Label>
-            <Input
+            <DatePicker
               id="date"
               name="date"
-              type="date"
               value={formData.date}
-              onChange={handleChange}
+              onValueChange={(date) => setFormData((prev) => ({ ...prev, date }))}
               required
               className="col-span-3 h-11"
             />

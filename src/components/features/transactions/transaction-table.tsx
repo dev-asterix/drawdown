@@ -78,7 +78,7 @@ export function TransactionTable({ transactions, onDelete, onEdit }: Transaction
   };
 
   return (
-    <Card className="col-span-3 border-gray-200/60 dark:border-slate-800/60 bg-white/90 dark:bg-slate-900/90 backdrop-blur-xl shadow-xl rounded-2xl overflow-hidden">
+    <Card className="col-span-3 overflow-hidden">
       <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-6 p-6">
         <CardTitle className="text-2xl font-bold bg-gradient-to-r from-gray-900 via-gray-800 to-gray-900 dark:from-white dark:via-gray-100 dark:to-white bg-clip-text text-transparent">Daily P&L History</CardTitle>
         {transactions.length > 0 && (
